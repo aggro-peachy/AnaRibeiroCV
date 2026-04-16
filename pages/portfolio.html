@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Ana Ribeiro</title>
+    <link rel="stylesheet" href="../css/style-cv.css">
+</head>
+<body>
+    <div class="transition-overlay"></div>
+
+    <header class="main-header">
+        <nav>
+            <a class="logo" href="../index.html">ANA<br>RIBEIRO</a>
+            <ul class="nav-links">
+                <li class="box"><a href="../pages/cv.html">CV</a></li>
+                <li class="box"><a href="../pages/portfolio.html">Portfólio</a></li>
+                <li class="box"><a href="../pages/contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="portfolio-content">
+        <a href="index.html" class="back-link">← VOLTAR</a>
+
+        <section class="portfolio-item">
+    <h2>UNICREATY - Projetos Digitais</h2>
+    <div class="carousel">
+        <div class="carousel-container">
+            <img src="../assets/imagens/Captura de ecrã 2026-04-10 152720.png" class="carousel-img active" alt="Unicreaty 1">
+<img src="../assets/imagens/Captura de ecrã 2026-04-10 152747 (1).png" class="carousel-img" alt="Unicreaty 2">
+        </div>
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+    <p class="description">
+        Nosso site, feito pela equipe de programação (atualmente os site está a ser atualizado)
+    </p>
+        </section>
+
+        <section class="portfolio-item">
+            <h2>Campanha Autoblade</h2>
+            <div class="video-container">
+                <video controls>
+                    <source src="../assets/videos/VID-20260325-WA0045.mp4" type="video/mp4">
+                    O teu navegador não suporta vídeos.
+                </video>
+            </div>
+            <p class="description">
+                Produção audiovisual com estética retro (VHS), focada na demonstração dinâmica de produto e narrativa de impacto.
+            </p>
+        </section>
+    </main>
+
+    <script src="../js/transition.js"></script>
+    
+    <script>
+        let currentSlide = 0;
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.carousel-img');
+            if (slides.length === 0) return;
+            
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+    </script>
+</body>
+</html>

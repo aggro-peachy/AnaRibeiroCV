@@ -1,0 +1,329 @@
+
+/* 1. CONFIGURAÇÕES GERAIS E VARIÁVEIS */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --accent-color: #fce300; 
+    --detail-color: #00d1b2; 
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px 40px; /* Reduzi um pouco o padding superior */
+}
+
+/* 2. HEADER E NAVEGAÇÃO (O estilo que você amou) */
+.main-header {
+    padding: 20px 0;
+    border-bottom: 2px solid #000;
+    margin-bottom: 60px;
+}
+
+.main-header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-weight: 900;
+    text-decoration: none;
+    color: #000;
+    line-height: 0.9;
+    font-size: 1.8rem; /* Aumentei um pouco o impacto */
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.box {
+    background: var(--accent-color);
+    border: 2px solid #000;
+    padding: 10px 25px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.box:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px #000;
+}
+
+.box a {
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* 3. TIPOGRAFIA */
+h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+h1 span {
+    text-decoration: underline wavy var(--detail-color);
+    text-underline-offset: 10px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 40px 0 20px 0;
+    color: #555;
+    border-bottom: 2px solid var(--text-color);
+    display: inline-block;
+}
+
+/* 4. LAYOUT E IMAGENS */
+main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+}
+
+.esquerda, .direita {
+    flex: 1;
+    min-width: 320px;
+}
+
+img {
+    width: 100%;
+    max-width: 500px;
+    filter: grayscale(100%);
+    transition: 0.4s;
+    border: 2px solid #000;
+}
+
+img:hover {
+    filter: grayscale(0%);
+}
+
+/* 5. LISTAS E CONTATOS */
+ul { list-style: none; }
+
+li {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+}
+
+li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--detail-color);
+    font-weight: bold;
+}
+
+/* Estilo para página de contactos */
+.contact-list li {
+    font-size: 1.8rem;
+    padding-left: 0;
+    flex-direction: column;
+    display: flex;
+}
+
+.contact-list li::before { content: ""; }
+
+.contact-list li span {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+/* 6. TRANSIÇÃO E FOOTER */
+.transition-overlay {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+    z-index: 9999;
+    transition: top 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+footer {
+    margin-top: 100px;
+    border-top: 2px solid #000;
+    padding: 40px 0;
+}
+/* Ajuste Específico para o Index (Empilhamento Vertical) */
+.index-container {
+    display: flex;
+    flex-direction: column; /* Força tudo a ficar um embaixo do outro */
+    align-items: flex-start; /* Alinha tudo à esquerda */
+    gap: 30px; /* Dá espaço entre o Título, a Foto e o Texto */
+    width: 100%;
+}
+
+.index-title {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.foto-perfil img {
+    max-width: 320px; /* Controla o tamanho da foto nesta página */
+    height: auto;
+}
+
+.sobre-mim {
+    max-width: 700px; /* Limita a largura do texto para leitura confortável */
+}
+
+.esquerda {
+    display: flex;
+    flex-direction: column; /* Isso faz o resumo ir para baixo da foto */
+    gap: 20px; 
+}
+
+.perfil-container img {
+    display: block; /* Garante que a imagem ocupe o espaço dela sozinha */
+    width: 100%;
+    max-width: 400px; /* Ajuste o tamanho se achar muito grande */
+    height: auto;
+}
+
+.resumo-container {
+    margin-top: 10px;
+}
+
+/* Estilos do Portfólio */
+.portfolio-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.portfolio-item {
+    margin-bottom: 80px;
+}
+
+.description {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #444;
+    border-left: 3px solid var(--accent-color);
+    padding-left: 15px;
+}
+
+/* Carrossel */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 500px; /* Podes ajustar a altura */
+    background: #000;
+    overflow: hidden;
+    border: 2px solid #000;
+}
+
+.carousel-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-img.active {
+    opacity: 1;
+}
+
+.carousel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(252, 227, 0, 0.8); /* Teu amarelo */
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 10;
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+/* Vídeo */
+.video-container {
+    width: 100%;
+    border: 2px solid #000;
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+}
+
+/* Carrossel */
+/* Carrossel Ajustado para Imagem Completa */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: auto;           /* Altura automática para não prender a imagem */
+    min-height: 300px;      /* Altura mínima para não sumir */
+    aspect-ratio: 16 / 9;   /* Mantém a proporção de ecrã/monitor */
+    background: #1a1a1a;    /* Fundo escuro para destacar as bordas da imagem */
+    overflow: hidden;
+    border: 2px solid #000;
+}
+
+.carousel-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;    /* MOSTRA A IMAGEM INTEIRA sem cortar nada */
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-img.active {
+    opacity: 1;
+}
+
+/* Os botões devem estar visíveis */
+.carousel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(252, 227, 0, 0.8); /* Seu amarelo */
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 10;
+}
